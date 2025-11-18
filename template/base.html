@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Technical Event Management</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background:#f5f5f5; }
+        header { background:#283593; color:white; padding:10px 20px; }
+        nav a { color:white; margin-right:15px; text-decoration:none; }
+        .container { max-width: 960px; margin: 20px auto; background:white; padding:20px; border-radius:4px; }
+        .flash { padding:8px 10px; margin-bottom:8px; border-radius:3px; font-size:14px; }
+        .flash-success { background:#e8f5e9; border:1px solid #2e7d32; }
+        .flash-danger { background:#ffebee; border:1px solid #c62828; }
+        .flash-warning { background:#fff8e1; border:1px solid #ff8f00; }
+        .flash-info { background:#e3f2fd; border:1px solid #1565c0; }
+        table { border-collapse: collapse; width:100%; margin-top:10px; }
+        th, td { border:1px solid #ddd; padding:8px; font-size:14px; }
+        th { background:#eeeeee; }
+        input, select, button, textarea { padding:6px; margin:4px 0; font-size:14px; }
+        button { cursor:pointer; }
+    </style>
+</head>
+<body>
+<header>
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+            <strong>DTC Technical Event Management</strong>
+        </div>
+        <nav>
+            {% if session.user_id %}
+                {% if current_user and current_user['role'] == 'user' %}
+                    <a href="{{ url_for('user_portal') }}">User Portal</a>
+                    <a href="{{ url_for('view_cart') }}">Cart</a>
+                    <a href="{{ url_for('order_status_user') }}">My Orders</a>
+                {% elif current_user and current_user['role'] == 'vendor' %}
+                    <a href="{{ url_for('vendor_dashboard') }}">Vendor Dashboard</a>
+                {% elif current_user and current_user['role'] == 'admin' %}
+                    <a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('index') }}">Home</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="flash flash-{{ category }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</div>
+</body>
+</html>

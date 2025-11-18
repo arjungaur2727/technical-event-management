@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Item Requests (Admin)</h2>
+{% if requests %}
+<table>
+    <tr>
+        <th>ID</th><th>User</th><th>Title</th><th>Description</th>
+        <th>Status</th><th>Action</th>
+    </tr>
+    {% for r in requests %}
+    <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.user_name }}</td>
+        <td>{{ r.title }}</td>
+        <td>{{ r.description }}</td>
+        <td>{{ r.status }}</td>
+        <td>
+            <form method="post" style="display:inline;">
+                <input type="hidden" name="req_id" value="{{ r.id }}">
+                <button name="action" value="approve">Approve</button>
+                <button name="action" value="reject">Reject</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No requests pending.</p>
+{% endif %}
+{% endblock %}

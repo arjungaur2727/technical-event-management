@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Orders Involving Your Products</h2>
+{% if orders %}
+<table>
+    <tr>
+        <th>Order ID</th><th>User</th><th>Amount</th><th>Status</th><th>Created</th>
+    </tr>
+    {% for o in orders %}
+    <tr>
+        <td>{{ o.id }}</td>
+        <td>{{ o.user_name }}</td>
+        <td>{{ "%.2f"|format(o.total_amount) }}</td>
+        <td>{{ o.status }}</td>
+        <td>{{ o.created_at }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No orders found yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Orders</h2>
+{% if orders %}
+<table>
+    <tr>
+        <th>Order ID</th>
+        <th>Amount</th>
+        <th>Payment</th>
+        <th>Status</th>
+        <th>Created At</th>
+    </tr>
+    {% for o in orders %}
+    <tr>
+        <td>{{ o.id }}</td>
+        <td>{{ "%.2f"|format(o.total_amount) }}</td>
+        <td>{{ o.payment_method }}</td>
+        <td>{{ o.status }}</td>
+        <td>{{ o.created_at }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No orders yet.</p>
+{% endif %}
+{% endblock %}

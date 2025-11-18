@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Dashboard – {{ user.name }}</h2>
+
+<ul>
+    <li>Total Users: {{ stats.total_users }}</li>
+    <li>Total Vendors: {{ stats.total_vendors }}</li>
+    <li>Total Products: {{ stats.total_products }}</li>
+    <li>Total Orders: {{ stats.total_orders }}</li>
+</ul>
+
+<p>
+    <a href="{{ url_for('maintain_users') }}">Maintain Users</a> |
+    <a href="{{ url_for('maintain_vendors') }}">Maintain Vendors</a> |
+    <a href="{{ url_for('manage_requests') }}">Item Requests</a> |
+    <a href="{{ url_for('manage_orders') }}">All Orders</a>
+</p>
+{% endblock %}

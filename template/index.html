@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Technical Event Management System</h2>
+<p style="font-size:14px;">
+    This small web app manages technical event requirements like equipment, stalls and services.
+    Different roles have different access: Admin, Vendor and Student/User.
+</p>
+
+<h3>Login</h3>
+<ul>
+    <li><a href="{{ url_for('login', role='admin') }}">Admin Login</a></li>
+    <li><a href="{{ url_for('login', role='vendor') }}">Vendor Login</a></li>
+    <li><a href="{{ url_for('login', role='user') }}">User Login</a></li>
+</ul>
+
+<h3>Sign Up</h3>
+<ul>
+    <li><a href="{{ url_for('signup', role='vendor') }}">Vendor Sign Up</a></li>
+    <li><a href="{{ url_for('signup', role='user') }}">User Sign Up</a></li>
+</ul>
+
+<p style="font-size:13px; color:#666;">
+    Default admin: admin@collegefest.com / admin123
+</p>
+{% endblock %}

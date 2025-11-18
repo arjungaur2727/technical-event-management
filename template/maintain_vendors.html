@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Maintain Vendors</h2>
+{% if vendors %}
+<table>
+    <tr>
+        <th>ID</th><th>Name</th><th>Email</th>
+    </tr>
+    {% for v in vendors %}
+    <tr>
+        <td>{{ v.id }}</td>
+        <td>{{ v.name }}</td>
+        <td>{{ v.email }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No vendor records yet.</p>
+{% endif %}
+{% endblock %}

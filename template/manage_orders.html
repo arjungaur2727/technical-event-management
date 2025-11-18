@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>All Orders (Admin)</h2>
+{% if orders %}
+<table>
+    <tr>
+        <th>Order ID</th><th>User</th><th>Amount</th>
+        <th>Payment</th><th>Status</th><th>Created</th><th>Update</th>
+    </tr>
+    {% for o in orders %}
+    <tr>
+        <td>{{ o.id }}</td>
+        <td>{{ o.user_name }}</td>
+        <td>{{ "%.2f"|format(o.total_amount) }}</td>
+        <td>{{ o.payment_method }}</td>
+        <td>{{ o.status }}</td>
+        <td>{{ o.created_at }}</td>
+        <td>
+            <form method="post">
+                <input type="hidden" name="order_id" value="{{ o.id }}">
+                <select name="status">
+                    <option {% if o.status == 'Placed' %}selected{% endif %}>Placed</option>
+                    <option {% if o.status == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+                    <option {% if o.status == 'Dispatched' %}selected{% endif %}>Dispatched</option>
+                    <option {% if o.status == 'Completed' %}selected{% endif %}>Completed</option>
+                    <option {% if o.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                </select>
+                <button type="submit">Save</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No orders found.</p>
+{% endif %}
+{% endblock %}
